@@ -1,0 +1,1 @@
+AMPc for Windows es una marca comercial de Hu SpA.
