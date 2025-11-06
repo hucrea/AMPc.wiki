@@ -1,6 +1,5 @@
-# Compilar
-Para compilar su propio instalador basado en _AMPc for Windows_, debe contar con:
-- [NSIS](https://nsis.sourceforge.io/)
+# Pre-requisitos
+Para compilar su propia distribución basada en AMPc, debe contar con:
 - [Special Build: NSIS Advanced logging](https://nsis.sourceforge.io/Special_Builds)
 - [NScurl Plug-in](https://github.com/negrutiu/nsis-nscurl)
 - [Crypto Plug-in](https://nsis.sourceforge.io/Crypto_plug-in)
