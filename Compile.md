@@ -1,39 +1,23 @@
-# Pre-requisitos
+## Pre-requisitos
 Para compilar su propia distribución basada en AMPc, debe contar con:
 - [Special Build: NSIS Advanced logging](https://nsis.sourceforge.io/Special_Builds)
 - [NScurl Plug-in](https://github.com/negrutiu/nsis-nscurl)
 - [Crypto Plug-in](https://nsis.sourceforge.io/Crypto_plug-in)
 
 > [!IMPORTANT]
-> **Debe** cambiar los valores para los parámetros ``!define AMPC_*``, existente dentro del archivo ``Commons.nsh`` a fin de evitar conflictos con instalaciones existentes de _AMPc for Windows_.
+> A fin de evitar conflictos con instalaciones existentes y con el uso de marcas comerciales, se aconseja encarecidamente cambiar el nombre de la distribución y el editor antes de compilar.
 
-## Carpeta ``bin-src``
-Los binarios de los componentes que se compilarán por _AMPc for Windows_, van aquí.
+## Paso 1
+Descarga el código fuente de la [última versión](https://github.com/hucrea/AMPc/releases/latest) (archivo `Source code` zip o tar.gz).
+
+## Paso 2
+Descarga los binarios de los componentes.
 
 > [!IMPORTANT]
-> Los binarios de los componentes no se incluyen en este repositorio.
+> Salvo archivos de configuración, los componentes no se incluyen en el código fuente.
 
-**Considere lo siguiente**:
-
-- La configuración de cada componente se realiza vía archivo, utilizando para ello los archivos contenidos en la carpeta ``config-src``.
-    - Los archivos de configuración son: ``httpd.conf`` y ``php.ini``.
-    - Cualquier modificación a dichos archivos, realizada desde la carpeta del componente, será ignorada y/o sobreescrita.
-    - Si edita los archivos de configuración, proceda con preocaución al modificar cadenas de texto similares a ``__AMPC_<VARNAME>___`` (tres guiones bajos; AMPC; guión bajo; <varname>, donde este puede ser cualquier cantidad de caracteres alfanuméricos; tres guiones bajos). El instalador realiza modificaciones de reemplazo, y su modificación indebida puede ocasionar comportamientos inesperados.
-- Al momento de copiar los binarios, respete la estructura de ``bin-src``.
-    - Consulte la sección "Estructura de ``bin-src``", en esta página, para más información.
-- Las versiones incluidas en la versión compilada, se encuentran en el archivo ``README.md`` del repositorio.
-
-Al momento de descargar los binarios de cada componente, considere lo siguiente:
-
-- Archivo en formato ``*.ZIP``.
-- Arquitectura x64.
-
-Para PHP, utilice la versión Thread Safe (TS).
-
-### Estructura de ``bin-src``
-Los binarios de los componentes van en la carpeta ``bin-src``.
-
-Distribuya los binarios de tal forma que el archivo principal (``.EXE`` o ```.PHP``) quede como se señala:
+## Paso 3
+Ubica los binarios de los componentes en la carpeta `bin-src`. Sigue la siguiente estructura:
 
 ```
 - bin-src
@@ -48,11 +32,6 @@ Distribuya los binarios de tal forma que el archivo principal (``.EXE`` o ```.PH
     - php
         - files.nsh
         - php.exe
-    - phpmyadmin
-        - files.nsh
-        - index.php
-    - adminer
-        - adminer-<version>.php
     - cacert
         - cacert.pem
 ```
